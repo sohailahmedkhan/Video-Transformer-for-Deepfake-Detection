@@ -1,11 +1,15 @@
 import random, os, torch
+import numpy as np
+import torch.nn as nn
+import torch.optim as optim
+from torch.optim.lr_scheduler import StepLR
 
 
 #Import ViT Packages
 from models.imagetransformer import ImageTransformer
 from models.DDFA import *
 from utils_ViT import load_pretrained_weights, PRETRAINED_MODELS, as_tuple, resize_positional_embedding_
-from transformer import *
+from models.transformer import *
 from dataset_utils.training_dataset_creation import VideoTrainDataset
 
 

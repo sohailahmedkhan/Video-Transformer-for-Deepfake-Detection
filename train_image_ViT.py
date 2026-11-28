@@ -1,12 +1,16 @@
 import random, os, torch
+import numpy as np
+import torch.nn as nn
+import torch.optim as optim
+from torch.optim.lr_scheduler import StepLR
 
 
 #Import ViT Packages
 from models.imagetransformer import ImageTransformer
 from models.DDFA import *
 from utils_ViT import load_pretrained_weights, PRETRAINED_MODELS, as_tuple, resize_positional_embedding_
-from transformer import *
-from dataset_utils.training_dataset_creation import TrainDataset
+from models.transformer import *
+from dataset_utils.training_dataset_creation import ImageTrainDataset
 
 
 # Import 3DDFA Packages
@@ -51,7 +55,7 @@ paths.append(valid_dir_fake_3)
 paths.append(valid_dir_fake_4)
 
 batch_size = 6
-train_loader, valid_loader = TrainDataset.get_image_batches(paths, batch_size)
+train_loader, valid_loader = ImageTrainDataset.get_image_batches(paths, batch_size)
 
 device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 model = ImageTransformer('B_16_imagenet1k', pretrained=True, image_size = 300, num_classes = 2,

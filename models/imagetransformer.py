@@ -9,8 +9,8 @@ from torch.nn import functional as F
 import timm
 from torch.utils import model_zoo
 
-from vit_configs.configs import PRETRAINED_MODELS, load_pretrained_weights, as_tuple, resize_positional_embedding_
-from transformer import *
+from models.vit_configs.configs import PRETRAINED_MODELS, load_pretrained_weights, as_tuple, resize_positional_embedding_
+from models.transformer import *
 
 # Import 3DDFA Packages
 from models.DDFA import *

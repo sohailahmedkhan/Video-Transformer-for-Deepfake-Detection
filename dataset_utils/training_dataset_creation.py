@@ -1,5 +1,6 @@
 import numpy as np
 import glob, os
+import torch
 from .augmentations import *
 from torch.utils.data import DataLoader, Dataset
 from torchvision import datasets, transforms
